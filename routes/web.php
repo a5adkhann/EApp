@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
@@ -41,8 +43,15 @@ Route::get("/addproduct", function(){
     return view("admin.products.form");
 })->name("dashboard.addproduct");
 
+Route::post("/addproduct", [ProductController::class, "addproduct"])->name("dashboard.addproduct");
+
 Route::get("/listproducts", function(){
     return view("admin.products.index");
 })->name("dashboard.listproducts");
-
 });
+
+Route::get('/', [ProductController::class, 'getProductsWeb']);
+Route::post('/add-to-cart', [CartController::class, 'add']);
+Route::get('/cart', [CartController::class, 'get']);
+Route::get('/deletecartitem/{id}', [CartController::class, 'deletecartitem']);
+

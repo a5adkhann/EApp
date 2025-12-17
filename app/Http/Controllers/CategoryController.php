@@ -12,14 +12,6 @@ class CategoryController extends Controller
 
         $category->name = $req->name;
         $category->description = $req->description;
-        
-
-        if ($request->hasFile('image')) {
-    $imagePath = $request->file('image')->store('categories', 'public');
-    
-    $category->image = $req->image;
-}
-
         $category->save();
 
 
